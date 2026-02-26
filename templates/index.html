@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Skill Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c3e50;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1a252f;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9fafc;
+            border-radius: 6px;
+        }
+
+        .match-score {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-container {
+            background-color: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 22px;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #27ae60;
+            color: #ffffff;
+            text-align: center;
+            line-height: 22px;
+        }
+
+        .matched {
+            color: green;
+        }
+
+        .missing {
+            color: red;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: gray;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Resume vs Job Description Skill Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Upload Resume (PDF/DOCX):</label>
+        <input type="file" name="resume" required>
+
+        <label>Paste Job Description:</label>
+        <textarea name="job_description" rows="8" required></textarea>
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if matched is defined and match_percentage is defined %}
+    <div class="results">
+
+        <div class="match-score">
+            Match Percentage: {{ match_percentage }}%
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" style="width: {{ match_percentage }}%;">
+                {{ match_percentage }}%
+            </div>
+        </div>
+
+        <h4 class="matched">Matched Skills:</h4>
+        <ul>
+            {% for skill in matched %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4 class="missing">Missing Skills:</h4>
+        <ul>
+            {% for skill in missing %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    Resume Skill Analyzer © 2026 | Internal HR Tool
+</footer>
+
+</body>
+</html>
